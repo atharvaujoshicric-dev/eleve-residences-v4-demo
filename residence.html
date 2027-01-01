@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1B1C1A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ÉLEVÉ">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>3 BHK Residence, ÉLEVÉ Residences</title>
+<meta name="description" content="Virtual sample flat: Cycles-rendered 360° panoramas and a free-walk 3D model with baked lighting, built from the architectural floor plan.">
+<link rel="icon" href="spydarr-icon.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="/eleve-residences-v4-demo/assets/residence-Xs4SdUy2.js"></script>
+  <link rel="modulepreload" crossorigin href="/eleve-residences-v4-demo/assets/preload-helper-BK-_OPyV.js">
+  <link rel="stylesheet" crossorigin href="/eleve-residences-v4-demo/assets/residence-CpAPJ6oR.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="fade"></div>
+
+<div id="loader">
+  <h1>3 BHK Residence</h1>
+  <p>ÉLEVÉ Residences</p>
+  <div id="barw"><div id="bar"></div></div>
+  <div id="loadmsg">Loading</div>
+</div>
+
+<div class="panel" id="top" aria-live="polite"><b id="roomname">3 BHK Residence</b><span id="roomdims"></span></div>
+<div class="panel sheet" id="menu" aria-label="Rooms"><h5>Rooms</h5><div id="rooms"></div></div>
+
+<nav class="panel" id="ctl" aria-label="Tour controls">
+  <button id="mbtn" data-i="rooms" aria-haspopup="true" aria-controls="menu">Rooms</button>
+  <span class="seg" id="views" role="group" aria-label="View">
+    <button data-v="pano" data-i="pano" class="on" title="Photoreal 360° panoramas rendered in Blender Cycles">360° Photo</button><button data-v="walk" data-i="walk" title="Walk freely through the 3D model (baked lighting)">Walk</button><button data-v="doll" data-i="doll" title="Dollhouse cut-away of the whole flat">Dollhouse</button><button data-v="tour" data-i="tour" title="Automatic guided tour">Tour</button>
+  </span>
+  <span class="seg" id="tod" role="group" aria-label="Time of day" title="Time of day: each is a separate Cycles render and light bake">
+    <button data-t="morning" data-i="morning">Morning</button><button data-t="afternoon" data-i="afternoon" class="on">Afternoon</button><button data-t="night" data-i="night">Night</button>
+  </span>
+  <span class="seg" id="tools" role="group" aria-label="Tools">
+    <button id="designbtn" data-i="design" title="Finishes, furniture and display quality" aria-haspopup="dialog">Design</button><button id="measure" data-i="measure" title="Tape measure: click two points" aria-pressed="false">Measure</button><button id="labels" data-i="labels" title="Show or hide room names and dimensions in the dollhouse" aria-pressed="true" hidden>Hide Labels</button><button id="plan" data-i="plan" title="Show or hide the floor plan">Plan</button>
+  </span>
+  <span class="seg" id="xr" role="group" aria-label="Display">
+    <button id="vrbtn" data-i="vr" title="Phone VR headset mode (side-by-side)" aria-haspopup="dialog">VR</button><button id="fs" data-i="fs" title="Full screen">Fullscreen</button><button id="morebtn" data-i="more" aria-haspopup="true" aria-controls="more" title="More: capture, share, motion look">More</button>
+  </span>
+  <button id="hideui" data-i="hide" title="Hide the controls for a clean full-screen view (H)">Hide</button>
+</nav>
+<div class="panel sheet" id="more" aria-label="More">
+  <button id="cap" data-i="cap" title="Save the current view as PNG">Capture view</button>
+  <button id="share" data-i="share" title="Copy a link to this exact view">Share link</button>
+  <button id="gyro" data-i="gyro" title="Look around by moving your phone" aria-pressed="false">Motion look</button>
+</div>
+<button id="showui" title="Show controls (H)" aria-label="Show controls"></button>
+<div id="rotate" role="alertdialog" aria-label="Turn your phone sideways" hidden>
+  <svg viewBox="0 0 96 96" width="88" height="88" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect class="ph" x="34" y="18" width="28" height="52" rx="5"/><path d="M70 30a26 26 0 0 1 4 34M74 64l-1-8M74 64l-8-2"/></g></svg>
+  <p>Turn your phone sideways</p>
+  <small>The tour is designed for landscape on phones</small>
+</div>
+
+<div class="panel" id="design">
+  <h5>Finish</h5>
+  <div id="finish" class="opts">
+    <button data-f="classic"><i style="background:linear-gradient(135deg,#6b4a32 50%,#e9e1d4 50%)"></i>Classic Walnut<small>walnut veneer · cream marble</small></button>
+    <button data-f="light"><i style="background:linear-gradient(135deg,#d8c4a4 50%,#f3f1ec 50%)"></i>Light Oak<small>bleached oak · linen white</small></button>
+    <button data-f="dark"><i style="background:linear-gradient(135deg,#3a2a20 50%,#8f8a84 50%)"></i>Dark Contemporary<small>dark walnut · grey stone · graphite</small></button>
+  </div>
+  <h5>Furnishing</h5>
+  <div id="furn" class="opts row"><button data-u="1" title="Fully furnished, as designed">Furnished</button><button data-u="0" title="Built-in wardrobes, kitchen, TV wall and curtains only">Semi</button><button data-u="b" title="Bare shell: no carpentry, kitchen, curtains or furniture">Bare shell</button></div>
+  <button id="cmpbtn" class="wide" title="Before / after slider in the 360° photos">Compare with Classic</button>
+  <p class="note">Each option is a separate photoreal render. Every finish has its own morning, afternoon and night render; semi-furnished and bare shell are shown in afternoon light. Furnishing options are illustrative, not a specification of what is included.</p>
+  <h5>Display quality</h5>
+  <div id="quality" class="opts row"><button data-q="perf">Performance</button><button data-q="high" class="on">High</button><button data-q="ultra">Ultra</button></div>
+</div>
+<div id="cmpbar"><span id="cmpL"></span><i></i><span id="cmpR"></span></div>
+<svg id="msvg"><line id="mline"/><circle r="6"/><circle r="6"/></svg>
+<div class="panel" id="mlabel"></div>
+<div id="roomtags"></div>
+<div class="panel" id="sharebox"><input id="shareurl" readonly><button>Close</button></div>
+
+<div class="panel" id="help"></div>
+<div class="panel" id="doorhint"></div>
+<div id="walkmark"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="hotspots"></div>
+<div id="panolinks"></div>
+<div class="panel" id="card"><h4></h4><p></p></div>
+
+<div class="panel" id="minimap">
+  <div id="mmwrap"><img id="mmimg" alt="Floor plan"><div id="mmdots"></div><div id="mmcone"></div></div>
+</div>
+
+<div id="joy"><div id="knob"></div></div>
+<div class="panel" id="vrsetup" role="dialog" aria-modal="true" aria-labelledby="vrtitle">
+  <h4 id="vrtitle">VR headset</h4>
+  <p class="note">Set everything here first: inside the headset only the flat is shown. Put the phone in landscape, enter VR and slide it into the headset.</p>
+  <p class="note" id="vrios" hidden>iPhone: Safari cannot hide its toolbars for VR. For a true full-screen view use Share → Add to Home Screen and open the tour from the home-screen icon.</p>
+  <p class="warn" id="vrorient" hidden>Turn the phone to landscape for VR.</p>
+  <h5>Experience</h5>
+  <div class="opts row"><button data-vr="mode=pano">360° Photo VR</button><button data-vr="mode=walk">3D Walk VR</button></div>
+  <p class="note">360° Photo VR uses the photoreal renders (one image for both eyes, so there is no stereo depth). 3D Walk VR renders a separate image for each eye.</p>
+  <h5>Controller</h5>
+  <pre id="vrpad">No controller detected.</pre>
+  <div class="testline">Live test: <span id="vrtest">—</span></div>
+  <div id="vrmap"></div>
+  <div class="opts row"><button id="vrcal" title="Sticks untouched: records their resting drift">Calibrate</button><button id="vrreset">Default buttons</button></div>
+  <div class="slider"><label for="vrdz">Stick dead zone</label><input id="vrdz" type="range" min="0.05" max="0.45" step="0.01"><span id="vrdzv"></span></div>
+  <h5>Navigation</h5>
+  <div class="opts row"><span class="lbl">Gaze navigation</span><button data-vr="gaze=false">Off</button><button data-vr="gaze=true">On</button></div>
+  <div class="slider" id="vrdwellrow"><label for="vrdwell">Look time to move</label><input id="vrdwell" type="range" min="1" max="3" step="0.1"><span id="vrdwellv"></span></div>
+  <div class="opts row"><span class="lbl">Turning</span><button data-vr="turn=snap30">Snap 30°</button><button data-vr="turn=snap45">Snap 45°</button><button data-vr="turn=smooth">Smooth</button></div>
+  <div class="slider"><label for="vrspeed">Movement speed</label><input id="vrspeed" type="range" min="0.5" max="2.5" step="0.1"><span id="vrspeedv"></span></div>
+  <div class="slider"><label for="vrheight">Eye height (3D walk)</label><input id="vrheight" type="range" min="1.1" max="1.9" step="0.05"><span id="vrheightv"></span></div>
+  <div class="opts row"><span class="lbl">Teleport</span><button data-vr="teleport=false">Off</button><button data-vr="teleport=true">On</button></div>
+  <div class="opts row"><span class="lbl">Comfort vignette</span><button data-vr="vignette=false">Off</button><button data-vr="vignette=true">On</button></div>
+  <h5>Display</h5>
+  <div class="slider" id="vripdrow"><label for="vripd">Eye separation</label><input id="vripd" type="range" min="50" max="75" step="1"><span id="vripdv"></span></div>
+  <div class="slider"><label for="vrfov">Field of view</label><input id="vrfov" type="range" min="60" max="110" step="1"><span id="vrfovv"></span></div>
+  <div class="opts row"><span class="lbl">Lens correction</span><button data-vr="lens=false">Off</button><button data-vr="lens=true">On</button></div>
+  <div class="opts row"><span class="lbl">Quality</span><button data-vr="quality=auto">Auto</button><button data-vr="quality=perf">Performance</button><button data-vr="quality=high">High</button></div>
+  <p class="note">In VR: primary button (or a tap on the headset button) opens the door or slider in front, teleports to the floor you look at (3D walk) or moves to the room you look at · secondary goes back · View / Select recenters · Menu / Start, Esc, the Back button or a long press leaves VR.</p>
+  <div class="opts row"><button id="vrcancel">Cancel</button><button id="vrenter" class="primary">Enter VR</button></div>
+</div>
+<div id="tourbar" class="panel"><span id="tourlabel">Guided tour</span><button id="tourstop">Stop</button></div>
+<div id="fallback" hidden></div>
+</body>
+</html>

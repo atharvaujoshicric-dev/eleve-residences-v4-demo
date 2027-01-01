@@ -1,0 +1,1 @@
+var e=`sp.area`,t={get(){try{return localStorage.getItem(e)||`both`}catch{return`both`}},set(t){try{localStorage.setItem(e,t)}catch{}}},n=e=>Math.round(e*10.7639104167).toLocaleString(`en-IN`);function r(e,r=t.get()){let i=`${e.toFixed(1)} m²`,a=`${n(e)} sq ft`;return r===`m2`?i:r===`ft2`?a:`${i} (${a})`}export{r as n,t};

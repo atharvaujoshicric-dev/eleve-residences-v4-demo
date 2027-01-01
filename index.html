@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+/* links made by the original sample flat (/?view=…&pano=…&s=…) keep opening the flat itself */
+(function(){var p=new URLSearchParams(location.search);if(['view','pano','tod','finish','furnished','bare','s','q','nowebgl','v2','yaw','x'].some(function(k){return p.has(k)}))location.replace('residence.html'+location.search+location.hash)})();
+</script>
+<meta name="theme-color" content="#1B1C1A">
+<title>ÉLEVÉ Residences — A SPYDARR Experience</title>
+<meta name="description" content="ÉLEVÉ Residences, a fictional demonstration development by SPYDARR: explore three towers, choose a floor and walk through the residence.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ÉLEVÉ">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="spydarr-icon.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="/eleve-residences-v4-demo/assets/index-wWaxa3lD.js"></script>
+  <link rel="modulepreload" crossorigin href="/eleve-residences-v4-demo/assets/preload-helper-BK-_OPyV.js">
+  <link rel="modulepreload" crossorigin href="/eleve-residences-v4-demo/assets/rolldown-runtime-P3Pd_6ND.js">
+  <link rel="modulepreload" crossorigin href="/eleve-residences-v4-demo/assets/api-C_Y4o8zs.js">
+  <link rel="modulepreload" crossorigin href="/eleve-residences-v4-demo/assets/enquiry-T9hOJblg.js">
+  <link rel="modulepreload" crossorigin href="/eleve-residences-v4-demo/assets/solar-6HK7vP75.js">
+  <link rel="modulepreload" crossorigin href="/eleve-residences-v4-demo/assets/sunyear-B4tSNFOc.js">
+  <link rel="modulepreload" crossorigin href="/eleve-residences-v4-demo/assets/units-CgXe_V7a.js">
+  <link rel="stylesheet" crossorigin href="/eleve-residences-v4-demo/assets/index-PjzsAsrE.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="stage" tabindex="0" role="img" aria-label="Interactive 3D model of the three towers. Drag to orbit, scroll to zoom, arrow keys to turn. The Residences list offers the same choices as text."></canvas>
+<div id="veil" aria-hidden="true"></div>
+<header id="bar">
+  <a class="mark" href="#/" aria-label="ÉLEVÉ Residences, home"><span>ÉLEVÉ</span></a>
+  <nav id="nav" aria-label="Main">
+    <a href="#/explore">Development</a><a href="#/residences">Residences</a><a href="#/amenities">Amenities</a><a href="#/gallery">Gallery</a><a href="#/about">Specification</a>
+  </nav>
+  <button id="visit" class="line" type="button">Book a visit</button>
+  <button id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
+</header>
+<main id="main" tabindex="-1"></main>
+<aside id="ask" hidden></aside>
+<div id="tip" role="presentation" hidden></div>
+<div id="say" role="status" aria-live="polite"></div>
+<dialog id="dlg" aria-labelledby="dlgt"></dialog>
+<noscript><div style="padding:7rem 2rem 3rem;max-width:60ch"><h1>ÉLEVÉ Residences</h1><p>A fictional demonstration project of three residential towers. Choosing a floor, the 360 degree views and the walkthroughs all need JavaScript, which is turned off in this browser. Turn it on and reload the page.</p></div></noscript>
+</body>
+</html>
